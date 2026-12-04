@@ -118,7 +118,7 @@
   /* ---------------------------------------------------------------- dil uygulama */
   let current = detectLang();
 
-  function applyLang(lang) {
+  function applyLang(lang, user) {
     const dict = I18N[lang];
     if (!dict) return;
     current = lang;
@@ -169,7 +169,7 @@
       b.setAttribute("aria-pressed", on ? "true" : "false");
     });
 
-    store.set(STORE_KEY, lang);
+    if (user) store.set(STORE_KEY, lang); // yalnız elle seçilen dil kalıcı olur
     document.dispatchEvent(new CustomEvent("ps:lang", { detail: { lang } }));
   }
 
@@ -218,7 +218,7 @@
   }
 
   document.querySelectorAll(".lang-flag").forEach((btn) =>
-    btn.addEventListener("click", () => applyLang(btn.getAttribute("data-lang")))
+    btn.addEventListener("click", () => applyLang(btn.getAttribute("data-lang"), true))
   );
 
   renderStores();
