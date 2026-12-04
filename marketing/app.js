@@ -53,9 +53,9 @@
   function renderStores() {
     const html =
       '<a class="store-badge" href="' + STORE.ios + '" target="_blank" rel="noopener" aria-label="App Store">' + APPLE_SVG +
-      '<span><small>Download on the</small><strong>App Store</strong></span></a>' +
+      '<span lang="en"><small>Download on the</small><strong>App Store</strong></span></a>' +
       '<a class="store-badge" href="' + STORE.android + '" target="_blank" rel="noopener" aria-label="Google Play">' + PLAY_SVG +
-      '<span><small>Get it on</small><strong>Google Play</strong></span></a>';
+      '<span lang="en"><small>Get it on</small><strong>Google Play</strong></span></a>';
     document.querySelectorAll("[data-stores]").forEach((el) => (el.innerHTML = html));
   }
 
