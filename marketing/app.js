@@ -1,129 +1,203 @@
-/* PureScan Foods · marketing interactions
-   i18n + language swap, scroll reveals, parallax, tilt, FAQ, mobile nav. */
+/* PureScan Foods tanıtım sayfası: dil, menü, SSS, mağaza düğmeleri, iş birliği kartları, belirme. */
 (function () {
   "use strict";
 
   const I18N = window.I18N || {};
-  const LANGS = ["en", "es", "tr"];
+  const LANGS = ["tr", "en", "es"];
   const STORE_KEY = "ps_lang";
-  const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const finePointer = window.matchMedia("(pointer: fine)").matches;
 
-  /* ------------------------------------------------ helpers */
-  function resolve(path, obj) {
-    return path.split(".").reduce((acc, key) => (acc == null ? acc : acc[key]), obj);
-  }
+  /* ---------------------------------------------------------------- ayarlar
+     Mağaza tıklamaları kök sayfadaki sayaçtan geçer (kaynak etiketi: MARKETING). */
+  const TRACK = "https://purescan-foods.web.app";
+  const STORE = {
+    ios: TRACK + "/go/ios?c=MARKETING",
+    android: TRACK + "/go/android?c=MARKETING",
+  };
+
+  /* İş birlikleri. Yeni ortak eklemek için bu listeye bir kayıt ekle,
+     metinleri i18n.js içinde partners.<id> altına yaz (desc, offer, how, fine, visit).
+     Kampanya kodu bu sitede yayınlanmaz: kullanıcı kodu ortağın uygulamasından alır.
+     wordFont: ortağın kendi logo yazı tipi (kendi stilinde gösterilir). */
+  const PARTNERS = [
+    {
+      id: "rayist",
+      name: "Rayİst",
+      url: "https://rayist.com.tr",
+      logo: "../assets/partners/rayist.png",
+      wordFont: "'Geist', system-ui, sans-serif",
+    },
+  ];
+
+  /* ---------------------------------------------------------------- yardımcılar */
+  const resolve = (path, obj) => path.split(".").reduce((a, k) => (a == null ? a : a[k]), obj);
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const store = {
+    get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} },
+  };
 
   function detectLang() {
     const q = new URLSearchParams(location.search).get("lang");
     if (q && LANGS.includes(q)) return q;
-    const saved = localStorage.getItem(STORE_KEY);
+    const saved = store.get(STORE_KEY);
     if (saved && LANGS.includes(saved)) return saved;
-    const nav = (navigator.language || "tr").toLowerCase();
-    if (nav.startsWith("tr")) return "tr";
-    if (nav.startsWith("es")) return "es";
-    if (nav.startsWith("en")) return "en";
-    return "tr";
+    const list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "en"];
+    for (const n of list) { const c = String(n).toLowerCase().slice(0, 2); if (LANGS.includes(c)) return c; }
+    return "en";
   }
 
-  let currentLang = detectLang();
-  window.__psLang = currentLang;
+  /* ---------------------------------------------------------------- mağaza düğmeleri */
+  const APPLE_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/></svg>';
+  const PLAY_SVG = '<svg viewBox="0 0 512 512" aria-hidden="true"><path fill="#34a853" d="M325.3 234.3 104.6 13l280.8 161.2-60.1 60.1z"/><path fill="#ea4335" d="M104.6 13c-7.4 3.9-12.4 11-12.4 20.3v445.4c0 9.3 5 16.4 12.4 20.3L325.3 277.7 104.6 13z"/><path fill="#fbbc04" d="M453.4 256c0-8.1-4.3-15.6-11.6-19.6l-56.4-32.5-63.3 63.4 63.3 63.4 57-32.9c7-4 10.9-11.2 11.6-19.4z"/><path fill="#4285f4" d="M104.6 499 385.4 337.6l-60.1-60.1L104.6 499z"/></svg>';
 
-  /* ------------------------------------------------ FAQ */
-  const CHEVRON =
-    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>';
+  function renderStores() {
+    const html =
+      '<a class="store-badge" href="' + STORE.ios + '" target="_blank" rel="noopener" aria-label="App Store">' + APPLE_SVG +
+      '<span><small>Download on the</small><strong>App Store</strong></span></a>' +
+      '<a class="store-badge" href="' + STORE.android + '" target="_blank" rel="noopener" aria-label="Google Play">' + PLAY_SVG +
+      '<span><small>Get it on</small><strong>Google Play</strong></span></a>';
+    document.querySelectorAll("[data-stores]").forEach((el) => (el.innerHTML = html));
+  }
 
-  function renderFaq(lang) {
+  /* ---------------------------------------------------------------- iş birlikleri */
+  function renderPartners(dict) {
+    const list = document.getElementById("partnerList");
+    if (!list) return;
+    const P = dict.partners || {};
+    list.innerHTML = PARTNERS.map((p) => {
+      const t = P[p.id] || {};
+      const mark =
+        '<span class="partner-mark">' +
+        (p.logo ? '<img src="' + esc(p.logo) + '" alt="" width="44" height="44" />' : "") +
+        '<span class="partner-word" style="font-family:' + esc(p.wordFont || "inherit") + '">' + esc(p.name) + "</span></span>";
+      return (
+        '<article class="partner reveal">' +
+        '<div class="partner-top">' + mark + '<span class="partner-x" aria-hidden="true">×</span><img src="../assets/brand/lockup-h-light.svg" alt="PureScan Foods" class="partner-self" /></div>' +
+        '<p class="partner-desc">' + (t.desc || "") + "</p>" +
+        '<p class="partner-offer">' + (t.offer || "") + "</p>" +
+        '<p class="partner-how">' + (t.how || "") + "</p>" +
+        '<p class="partner-fine">' + (t.fine || "") + "</p>" +
+        '<a class="btn btn-primary partner-link" href="' + esc(p.url) + '" target="_blank" rel="noopener">' + (t.visit || p.name) + ' <span aria-hidden="true">→</span></a>' +
+        "</article>"
+      );
+    }).join("");
+    observeReveals(list);
+  }
+
+  /* ---------------------------------------------------------------- SSS */
+  const PLUS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
+
+  function renderFaq(dict) {
     const list = document.getElementById("faqList");
     if (!list) return;
-    const items = (I18N[lang] && I18N[lang].faq && I18N[lang].faq.items) || [];
+    const items = (dict.faq && dict.faq.items) || [];
     list.innerHTML = items
-      .map(
-        (it) =>
-          '<div class="faq-item">' +
-          '<button class="faq-q" type="button">' +
-          "<span>" + it.q + "</span>" +
-          '<span class="faq-chevron">' + CHEVRON + "</span>" +
-          "</button>" +
-          '<div class="faq-a"><div class="faq-a-inner">' + it.a + "</div></div>" +
-          "</div>"
+      .map((it, i) =>
+        '<div class="faq-item reveal">' +
+        '<button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a-' + i + '"><span>' + it.q + "</span>" + PLUS + "</button>" +
+        '<div class="faq-a" id="faq-a-' + i + '" role="region"><div class="faq-a-inner"><p>' + it.a + "</p></div></div></div>"
       )
       .join("");
-
     list.querySelectorAll(".faq-q").forEach((btn) => {
       btn.addEventListener("click", () => {
-        const item = btn.closest(".faq-item");
-        const isOpen = item.classList.contains("open");
-        list.querySelectorAll(".faq-item").forEach((i) => i.classList.remove("open"));
-        if (!isOpen) item.classList.add("open");
+        const item = btn.parentElement;
+        const open = !item.classList.contains("open");
+        list.querySelectorAll(".faq-item").forEach((x) => {
+          x.classList.remove("open");
+          x.querySelector(".faq-q").setAttribute("aria-expanded", "false");
+        });
+        if (open) {
+          item.classList.add("open");
+          btn.setAttribute("aria-expanded", "true");
+        }
       });
     });
+    observeReveals(list);
   }
 
-  /* ------------------------------------------------ apply translations */
+  /* ---------------------------------------------------------------- dil uygulama */
+  let current = detectLang();
+
   function applyLang(lang) {
     const dict = I18N[lang];
     if (!dict) return;
-    currentLang = lang;
+    current = lang;
     window.__psLang = lang;
     document.documentElement.lang = lang;
 
-    // text nodes
     document.querySelectorAll("[data-i18n]").forEach((el) => {
       const val = resolve(el.getAttribute("data-i18n"), dict);
       if (typeof val === "string") el.innerHTML = val;
     });
 
-    // document + SEO meta (keeps social/search tags correct per language)
-    if (dict.meta) {
-      const title = dict.meta.title;
-      const desc = dict.meta.desc;
-      const ogImg = "https://purescan-foods.septimuslab.com/assets/og/og-" + lang + ".png";
-      const url = "https://purescan-foods.septimuslab.com/marketing/" + (lang === "tr" ? "" : "?lang=" + lang);
-      const locale = { tr: "tr_TR", en: "en_US", es: "es_ES" }[lang];
-      const set = (sel, attr, val) => {
-        const el = document.querySelector(sel);
-        if (el && val != null) el.setAttribute(attr, val);
-      };
-      if (title) document.title = title;
-      set('meta[name="description"]', "content", desc);
-      set('meta[property="og:title"]', "content", title);
-      set('meta[property="og:description"]', "content", desc);
-      set('meta[property="og:image"]', "content", ogImg);
-      set('meta[property="og:url"]', "content", url);
-      set('meta[property="og:locale"]', "content", locale);
-      set('meta[name="twitter:title"]', "content", title);
-      set('meta[name="twitter:description"]', "content", desc);
-      set('meta[name="twitter:image"]', "content", ogImg);
-      set('link[rel="canonical"]', "href", url);
-    }
+    // başlık ve paylaşım etiketleri
+    const m = dict.meta || {};
+    const ogImg = "https://purescan-foods.septimuslab.com/assets/og/og-" + lang + ".png";
+    const url = "https://purescan-foods.septimuslab.com/marketing/" + (lang === "tr" ? "" : "?lang=" + lang);
+    const locale = { tr: "tr_TR", en: "en_US", es: "es_ES" }[lang];
+    const set = (sel, attr, val) => {
+      const el = document.querySelector(sel);
+      if (el && val != null) el.setAttribute(attr, val);
+    };
+    if (m.title) document.title = m.title;
+    set('meta[name="description"]', "content", m.desc);
+    set('meta[property="og:title"]', "content", m.title);
+    set('meta[property="og:description"]', "content", m.desc);
+    set('meta[property="og:image"]', "content", ogImg);
+    set('meta[property="og:url"]', "content", url);
+    set('meta[property="og:locale"]', "content", locale);
+    set('meta[name="twitter:title"]', "content", m.title);
+    set('meta[name="twitter:description"]', "content", m.desc);
+    set('meta[name="twitter:image"]', "content", ogImg);
+    set('link[rel="canonical"]', "href", url);
 
-    // language-specific screenshots
+    // dile göre ekran görüntüleri
     document.querySelectorAll("[data-shot]").forEach((img) => {
-      const shot = img.getAttribute("data-shot");
-      img.src = "../assets/screens/" + lang + "/" + shot + ".webp";
+      img.src = "../assets/screens/" + lang + "/" + img.getAttribute("data-shot") + ".webp";
+      img.alt = "";
     });
 
-    // FAQ (dynamic)
-    renderFaq(lang);
+    const lina = document.getElementById("cornerLina");
+    if (lina && dict.lina) lina.setAttribute("aria-label", dict.lina.label);
 
-    // active flag
+    renderFaq(dict);
+    renderPartners(dict);
+
     document.querySelectorAll(".lang-flag").forEach((b) => {
       const on = b.getAttribute("data-lang") === lang;
       b.classList.toggle("active", on);
       b.setAttribute("aria-pressed", on ? "true" : "false");
     });
 
-    localStorage.setItem(STORE_KEY, lang);
+    store.set(STORE_KEY, lang);
     document.dispatchEvent(new CustomEvent("ps:lang", { detail: { lang } }));
   }
 
-  /* ------------------------------------------------ language switcher */
-  document.querySelectorAll(".lang-flag").forEach((btn) => {
-    btn.addEventListener("click", () => applyLang(btn.getAttribute("data-lang")));
-  });
+  /* ---------------------------------------------------------------- belirme */
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let io = null;
+  function observeReveals(root) {
+    const els = (root || document).querySelectorAll(".reveal:not(.visible)");
+    if (reduce || !("IntersectionObserver" in window)) {
+      els.forEach((el) => el.classList.add("visible"));
+      return;
+    }
+    if (!io) {
+      io = new IntersectionObserver(
+        (entries) =>
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              e.target.classList.add("visible");
+              io.unobserve(e.target);
+            }
+          }),
+        { threshold: 0.15, rootMargin: "0px 0px -40px 0px" }
+      );
+    }
+    els.forEach((el) => io.observe(el));
+  }
 
-  /* ------------------------------------------------ nav: scroll + mobile */
+  /* ---------------------------------------------------------------- menü */
   const nav = document.getElementById("nav");
   const onScroll = () => nav && nav.classList.toggle("scrolled", window.scrollY > 8);
   window.addEventListener("scroll", onScroll, { passive: true });
@@ -143,81 +217,11 @@
     );
   }
 
-  /* ------------------------------------------------ reveal on scroll */
-  function setupReveals() {
-    const els = document.querySelectorAll(".reveal");
-    if (prefersReduced || !("IntersectionObserver" in window)) {
-      els.forEach((el) => el.classList.add("visible"));
-      return;
-    }
-    // toggle (not one-shot) so content animates in BOTH scroll directions
-    const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => {
-          e.target.classList.toggle("visible", e.isIntersecting);
-        });
-      },
-      { threshold: 0.12, rootMargin: "0px 0px -60px 0px" }
-    );
-    els.forEach((el) => io.observe(el));
-  }
+  document.querySelectorAll(".lang-flag").forEach((btn) =>
+    btn.addEventListener("click", () => applyLang(btn.getAttribute("data-lang")))
+  );
 
-  /* ------------------------------------------------ parallax drift */
-  function setupParallax() {
-    if (prefersReduced) return;
-    const items = Array.from(document.querySelectorAll("[data-parallax]")).map((el) => ({
-      el,
-      speed: parseFloat(el.dataset.parallax) || 0.06,
-    }));
-    if (!items.length) return;
-    let ticking = false;
-    function update() {
-      const vh = window.innerHeight;
-      items.forEach(({ el, speed }) => {
-        const rect = el.getBoundingClientRect();
-        if (rect.bottom < -80 || rect.top > vh + 80) return;
-        // bounded: drift based on the element's own position in the viewport,
-        // so it never accumulates and can't ride over neighbouring content
-        const rel = (rect.top + rect.height / 2 - vh / 2) / vh;
-        el.style.translate = "0 " + (rel * -speed * 200).toFixed(1) + "px";
-      });
-      ticking = false;
-    }
-    window.addEventListener(
-      "scroll",
-      () => {
-        if (!ticking) {
-          requestAnimationFrame(update);
-          ticking = true;
-        }
-      },
-      { passive: true }
-    );
-    update();
-  }
-
-  /* ------------------------------------------------ tilt (hero fallback) */
-  function setupTilt() {
-    if (prefersReduced || !finePointer) return;
-    const el = document.querySelector(".hero-fallback .device");
-    if (!el) return;
-    const zone = document.querySelector(".hero-visual");
-    const strength = 7;
-    zone.addEventListener("mousemove", (e) => {
-      const r = zone.getBoundingClientRect();
-      const x = (e.clientX - r.left) / r.width - 0.5;
-      const y = (e.clientY - r.top) / r.height - 0.5;
-      el.style.transform =
-        "perspective(900px) rotateY(" + (x * strength).toFixed(2) + "deg) rotateX(" + (-y * strength).toFixed(2) + "deg)";
-    });
-    zone.addEventListener("mouseleave", () => {
-      el.style.transform = "";
-    });
-  }
-
-  /* ------------------------------------------------ init */
-  applyLang(currentLang);
-  setupReveals();
-  setupParallax();
-  setupTilt();
+  renderStores();
+  applyLang(current);
+  observeReveals(document);
 })();

@@ -1,285 +1,114 @@
-/* PureScan Foods · marketing landing copy (en / es / tr)
-   Strings sourced from the app's locales + App Store listing metadata.
-   Exposed as window.I18N; consumed by app.js (data-i18n) and scene.js. */
+/* PureScan Foods tanıtım sayfası metinleri (tr / en / es).
+   Sayılar uygulamadan doğrulandı (2026-12-04): 19 diyet, 22 alerjen (14'ü AB zorunlu), 100+ katkı maddesi.
+   window.I18N olarak açılır; app.js data-i18n ile uygular, motion.js etiket ve balon metinlerini okur.
+   Kural: kullanıcıya görünen metinde uzun tire (em/en dash) yok. */
 (function () {
-  const EN = {
-    meta: {
-      title: `PureScan Foods · Know what's really in your food`,
-      desc: `Scan food labels and instantly understand E-codes, additives, NOVA and Nutri-Score, with AI guidance for your family's diets and allergens.`,
-    },
-    nav: { features: `Features`, how: `How it works`, faq: `FAQ`, download: `Download` },
-    hero: {
-      badge: `AI food &amp; ingredient scanner`,
-      title: `Know what's <span class="hl">really</span> in your food.`,
-      desc: `Scan a food label and instantly understand E-codes, additives, NOVA and Nutri-Score, with AI guidance tuned to your family's diets and allergens.`,
-      ctaPrimary: `Download free`,
-      ctaSecondary: `See how it works`,
-      note: `Free on iOS &amp; Android · No account needed to scan`,
-      scroll: `Scroll`,
-    },
-    marquee: `E-CODES · NOVA · NUTRI-SCORE · 23 ALLERGENS · 19 DIETS · OCR SCAN · BARCODE · HALAL · KETO · VEGAN · GLUTEN-FREE · AI GURU`,
-    features: {
-      eyebrow: `Features`,
-      heading: `Everything you need to <span class="hl">decode a label</span>.`,
-      sub: `From a blurry ingredients list to a clear decision, in seconds.`,
-      scan: {
-        tag: `Scan`,
-        title: `Three ways to scan.`,
-        desc: `Snap the label with your camera (OCR), scan the barcode from the OpenFoodFacts database, or paste the ingredients as text. Analysis starts in seconds.`,
-        c1: `Camera · OCR`, c2: `Barcode`, c3: `Text`,
-      },
-      analysis: {
-        tag: `Analyze`,
-        title: `Every additive, by risk class.`,
-        desc: `A safety score, E-code risk levels, the NOVA processing level and Nutri-Score, all on one screen, with a clear diet report and the critical warnings that matter.`,
-        c1: `Safety score`, c2: `NOVA`, c3: `Nutri-Score`,
-      },
-      library: {
-        tag: `Learn`,
-        title: `A pocket additives encyclopedia.`,
-        desc: `Look up 150+ additives by E-code or name, filtered by risk. Understand the NOVA guide and Nutri-Score in plain language, the science behind every label.`,
-        c1: `150+ additives`, c2: `EU status`, c3: `Plain language`,
-      },
-      profiles: {
-        tag: `Personalize`,
-        title: `Profiles for the whole family.`,
-        desc: `Give each family member their own diet and allergen sensitivities, 19 diet programs and 23 allergens, including the EU's 14 mandatory ones.`,
-        c1: `19 diets`, c2: `23 allergens`, c3: `Per member`,
-      },
-      compatibility: {
-        tag: `Check`,
-        title: `One scan, every profile checked.`,
-        desc: `Scan once and PureScan calculates compatibility for everyone at the same time, flagging exactly which ingredient clashes with whose diet or allergy.`,
-        c1: `All profiles at once`, c2: `Ingredient-level`, c3: `Instant flags`,
-      },
-      guru: {
-        tag: `Ask`,
-        title: `Guru, your AI nutrition assistant.`,
-        desc: `Guru knows your profiles and scan history. Ask "What is E249?" or "Is this vegan?" and get answers tailored to you, like a food scientist in your pocket.`,
-        c1: `Context-aware`, c2: `Diet-specific`, c3: `Science-based`,
-      },
-    },
-    how: {
-      eyebrow: `How it works`,
-      heading: `From shelf to decision <span class="hl">in seconds</span>.`,
-      s1t: `Scan`, s1d: `Point your camera, scan a barcode, or paste the ingredients list.`,
-      s2t: `Analyze`, s2d: `AI reads the label and breaks down additives, NOVA and Nutri-Score.`,
-      s3t: `Decide`, s3d: `See compatibility for every profile and decide with confidence.`,
-    },
-    stats: {
-      additives: `additives explained`,
-      diets: `diet programs`,
-      allergens: `allergens tracked`,
-      scan: `ways to scan`,
-    },
-    download: {
-      eyebrow: `Get the app`,
-      heading: `Decode your next label tonight.`,
-      desc: `Free on iOS and Android. Premium unlocks unlimited scans, unlimited Guru and unlimited family profiles, completely ad-free.`,
-      note: `PureScan is not a medical device. AI analyses are for information only.`,
-    },
-    faq: {
-      eyebrow: `FAQ`,
-      heading: `Questions, answered.`,
-      items: [
-        { q: `How do I scan a product?`, a: `<p>Three ways, right on the home screen:</p><ul><li><strong>Camera (OCR):</strong> photograph the ingredients label and the text is read automatically.</li><li><strong>Barcode:</strong> scan the product barcode, data comes from the OpenFoodFacts database.</li><li><strong>Text:</strong> paste an ingredients list manually.</li></ul><p>After scanning, additives, E-codes, NOVA and Nutri-Score appear on a single screen.</p>` },
-        { q: `Is it free? What does Premium add?`, a: `<p>Yes, you can scan and analyze for free. <strong>PureScan Premium</strong> is an auto-renewable subscription (monthly or yearly) that adds unlimited scans, unlimited Guru conversations, unlimited family profiles and an ad-free experience.</p>` },
-        { q: `How do family profiles and allergens work?`, a: `<p>Define a separate diet preference and allergen sensitivity for each family member. When you scan a product, compatibility for all profiles is calculated at once and risky contents are flagged, across 19 diets and 23 allergens.</p>` },
-        { q: `Is this medical advice?`, a: `<p>No. PureScan is not a medical device and does not provide medical advice or dietary prescriptions. It digitizes the information on food labels so the consumption decision is yours, always consult a professional for health decisions.</p>` },
-        { q: `How do I delete my data or get support?`, a: `<p>In the app: <strong>Settings &gt; Data Management</strong> to delete your data or account. For anything else, email <strong>info@septimuslab.com</strong>, we usually reply within 1-3 business days.</p>` },
-      ],
-    },
-    footer: {
-      tagline: `Technology for healthy living.`,
-      product: `Product`, legal: `Legal`, company: `Company`,
-      privacy: `Privacy Policy`, terms: `Terms of Use`, support: `Support`, contact: `Contact`,
-      rights: `All rights reserved.`,
-      disclaimer: `PureScan Foods does not provide medical advice. AI-powered analyses are for informational purposes only.`,
-    },
-  };
-
-  const ES = {
-    meta: {
-      title: `PureScan Foods · Conoce lo que realmente comes`,
-      desc: `Escanea etiquetas y entiende al instante códigos E, aditivos, NOVA y Nutri-Score, con guía de IA para las dietas y alérgenos de tu familia.`,
-    },
-    nav: { features: `Funciones`, how: `Cómo funciona`, faq: `Preguntas`, download: `Descargar` },
-    hero: {
-      badge: `Escáner de alimentos con IA`,
-      title: `Conoce lo que <span class="hl">realmente</span> comes.`,
-      desc: `Escanea una etiqueta y entiende al instante códigos E, aditivos, NOVA y Nutri-Score, con guía de IA adaptada a las dietas y alérgenos de tu familia.`,
-      ctaPrimary: `Descargar gratis`,
-      ctaSecondary: `Ver cómo funciona`,
-      note: `Gratis en iOS y Android · Sin cuenta para escanear`,
-      scroll: `Desliza`,
-    },
-    marquee: `CÓDIGOS E · NOVA · NUTRI-SCORE · 23 ALÉRGENOS · 19 DIETAS · OCR · CÓDIGO DE BARRAS · HALAL · KETO · VEGANO · SIN GLUTEN · AI GURU`,
-    features: {
-      eyebrow: `Funciones`,
-      heading: `Todo para <span class="hl">descifrar una etiqueta</span>.`,
-      sub: `De una lista de ingredientes confusa a una decisión clara, en segundos.`,
-      scan: {
-        tag: `Escanea`,
-        title: `Tres formas de escanear.`,
-        desc: `Captura la etiqueta con la cámara (OCR), escanea el código de barras desde la base de datos OpenFoodFacts o pega los ingredientes como texto. El análisis empieza en segundos.`,
-        c1: `Cámara · OCR`, c2: `Código de barras`, c3: `Texto`,
-      },
-      analysis: {
-        tag: `Analiza`,
-        title: `Cada aditivo, por nivel de riesgo.`,
-        desc: `Una puntuación de seguridad, niveles de riesgo de códigos E, el nivel NOVA y el Nutri-Score, todo en una pantalla, con un informe de dieta claro y los avisos críticos que importan.`,
-        c1: `Puntuación`, c2: `NOVA`, c3: `Nutri-Score`,
-      },
-      library: {
-        tag: `Aprende`,
-        title: `Una enciclopedia de aditivos de bolsillo.`,
-        desc: `Busca más de 150 aditivos por código E o nombre, filtrados por riesgo. Entiende la guía NOVA y el Nutri-Score en lenguaje claro, la ciencia detrás de cada etiqueta.`,
-        c1: `+150 aditivos`, c2: `Estado UE`, c3: `Lenguaje claro`,
-      },
-      profiles: {
-        tag: `Personaliza`,
-        title: `Perfiles para toda la familia.`,
-        desc: `Da a cada miembro sus propias dietas y sensibilidades a alérgenos, 19 programas de dieta y 23 alérgenos, incluidos los 14 obligatorios de la UE.`,
-        c1: `19 dietas`, c2: `23 alérgenos`, c3: `Por persona`,
-      },
-      compatibility: {
-        tag: `Comprueba`,
-        title: `Un escaneo, todos los perfiles.`,
-        desc: `Escanea una vez y PureScan calcula la compatibilidad de todos a la vez, señalando qué ingrediente choca con la dieta o alergia de cada uno.`,
-        c1: `Todos a la vez`, c2: `Por ingrediente`, c3: `Avisos al instante`,
-      },
-      guru: {
-        tag: `Pregunta`,
-        title: `Guru, tu asistente de nutrición con IA.`,
-        desc: `Guru conoce tus perfiles e historial. Pregunta "¿Qué es el E249?" o "¿Es vegano?" y recibe respuestas a tu medida, como un científico de alimentos en tu bolsillo.`,
-        c1: `Con contexto`, c2: `Según tu dieta`, c3: `Basado en ciencia`,
-      },
-    },
-    how: {
-      eyebrow: `Cómo funciona`,
-      heading: `Del estante a la decisión <span class="hl">en segundos</span>.`,
-      s1t: `Escanea`, s1d: `Apunta la cámara, escanea un código de barras o pega los ingredientes.`,
-      s2t: `Analiza`, s2d: `La IA lee la etiqueta y desglosa aditivos, NOVA y Nutri-Score.`,
-      s3t: `Decide`, s3d: `Ve la compatibilidad de cada perfil y decide con confianza.`,
-    },
-    stats: {
-      additives: `aditivos explicados`,
-      diets: `programas de dieta`,
-      allergens: `alérgenos vigilados`,
-      scan: `formas de escanear`,
-    },
-    download: {
-      eyebrow: `Consigue la app`,
-      heading: `Descifra tu próxima etiqueta esta noche.`,
-      desc: `Gratis en iOS y Android. Premium desbloquea escaneos, Guru y perfiles familiares ilimitados, totalmente sin anuncios.`,
-      note: `PureScan no es un dispositivo médico. Los análisis con IA son solo informativos.`,
-    },
-    faq: {
-      eyebrow: `Preguntas`,
-      heading: `Preguntas, respondidas.`,
-      items: [
-        { q: `¿Cómo escaneo un producto?`, a: `<p>Tres formas, en la pantalla principal:</p><ul><li><strong>Cámara (OCR):</strong> fotografía la etiqueta y el texto se lee automáticamente.</li><li><strong>Código de barras:</strong> escanea el código, los datos vienen de OpenFoodFacts.</li><li><strong>Texto:</strong> pega una lista de ingredientes manualmente.</li></ul><p>Tras escanear, aditivos, códigos E, NOVA y Nutri-Score aparecen en una sola pantalla.</p>` },
-        { q: `¿Es gratis? ¿Qué añade Premium?`, a: `<p>Sí, puedes escanear y analizar gratis. <strong>PureScan Premium</strong> es una suscripción de renovación automática (mensual o anual) que añade escaneos ilimitados, conversaciones con Guru ilimitadas, perfiles familiares ilimitados y experiencia sin anuncios.</p>` },
-        { q: `¿Cómo funcionan los perfiles y alérgenos?`, a: `<p>Define una dieta y sensibilidad a alérgenos para cada miembro de la familia. Al escanear, la compatibilidad de todos los perfiles se calcula a la vez y se marcan los contenidos de riesgo, entre 19 dietas y 23 alérgenos.</p>` },
-        { q: `¿Esto es asesoramiento médico?`, a: `<p>No. PureScan no es un dispositivo médico y no ofrece consejo médico ni prescripciones. Digitaliza la información de las etiquetas; la decisión de consumo es tuya, consulta siempre a un profesional para decisiones de salud.</p>` },
-        { q: `¿Cómo elimino mis datos u obtengo soporte?`, a: `<p>En la app: <strong>Ajustes &gt; Gestión de Datos</strong> para eliminar tus datos o cuenta. Para lo demás, escribe a <strong>info@septimuslab.com</strong>, normalmente respondemos en 1-3 días hábiles.</p>` },
-      ],
-    },
-    footer: {
-      tagline: `Tecnología para una vida saludable.`,
-      product: `Producto`, legal: `Legal`, company: `Empresa`,
-      privacy: `Política de Privacidad`, terms: `Términos de Uso`, support: `Soporte`, contact: `Contacto`,
-      rights: `Todos los derechos reservados.`,
-      disclaimer: `PureScan Foods no ofrece consejo médico. Los análisis con IA son solo informativos.`,
-    },
-  };
-
   const TR = {
     meta: {
-      title: `PureScan Foods · Gıdanda gerçekten ne var, öğren`,
-      desc: `Gıda etiketlerini tara; E-kodları, katkı maddeleri, NOVA ve Nutri-Score'u anında öğren. Aile diyet ve alerjenlerine göre yapay zeka rehberliğiyle.`,
+      title: `PureScan Foods: Etiketi tara, içinde ne olduğunu gör`,
+      desc: `Gıda etiketini tara, katkı maddelerini, E-kodlarını, NOVA ve Nutri-Score değerlerini saniyeler içinde gör. Ailendeki herkesin diyetine ve alerjisine göre kontrol et. iOS ve Android'de ücretsiz.`,
     },
-    nav: { features: `Özellikler`, how: `Nasıl çalışır`, faq: `SSS`, download: `İndir` },
+    nav: { tour: `Nasıl çalışır`, wheel: `Lina'nın çarkı`, partners: `İş birlikleri`, faq: `Sorular`, download: `İndir` },
     hero: {
-      badge: `Yapay zeka ile gıda tarama`,
-      title: `Gıdanda <span class="hl">gerçekten</span> ne var?`,
-      desc: `Bir etiketi tara; E-kodları, katkı maddeleri, NOVA ve Nutri-Score'u anında öğren, ailenin diyet ve alerjenlerine göre yapay zeka rehberliğiyle.`,
-      ctaPrimary: `Ücretsiz indir`,
-      ctaSecondary: `Nasıl çalışır?`,
-      note: `iOS ve Android'de ücretsiz · Taramak için hesap gerekmez`,
+      title: `E471 ne demek? <span class="hl">Rafın önünde</span> öğren.`,
+      desc: `Kamerayı içindekiler listesine tut. PureScan Foods her katkı maddesinin ne olduğunu, ürünün ne kadar işlendiğini ve ailende kime uyup kime uymadığını birkaç saniyede gösterir.`,
+      note: `iOS ve Android'de ücretsiz. Taramak için hesap açman gerekmez.`,
       scroll: `Kaydır`,
     },
-    marquee: `E-KODLARI · NOVA · NUTRI-SCORE · 23 ALERJEN · 19 DİYET · OCR TARAMA · BARKOD · HELAL · KETO · VEGAN · GLUTENSİZ · AI GURU`,
-    features: {
-      eyebrow: `Özellikler`,
-      heading: `Bir etiketi <span class="hl">çözmek</span> için her şey.`,
-      sub: `Karışık bir içindekiler listesinden net bir karara, saniyeler içinde.`,
-      scan: {
-        tag: `Tara`,
-        title: `Üç farklı tarama yöntemi.`,
-        desc: `Etiketi kameranla çek (OCR), barkodu OpenFoodFacts veritabanından okut ya da içindekileri metin olarak yapıştır. Analiz saniyeler içinde başlar.`,
-        c1: `Kamera · OCR`, c2: `Barkod`, c3: `Metin`,
+    risk: { ok: `güvenli`, mid: `orta`, bad: `dikkat`, none: `katkı yok` },
+    tour: {
+      heading: `Lina'yla raf turu`,
+      sub: `Aşağı kaydırdıkça Lina rafta ilerler ve önüne çıkan ürünü tarar.`,
+      s1: {
+        title: `Üç yoldan biriyle tara`,
+        text: `Etiketin fotoğrafını çek, barkodu okut ya da içindekiler listesini yapıştır. Hangisi o an kolayına gelirse.`,
+        a: `Kamerayla etiket`, b: `Barkod`, c: `Metin yapıştırma`,
       },
-      analysis: {
-        tag: `Analiz et`,
-        title: `Her katkı maddesi, risk sınıfıyla.`,
-        desc: `Güvenlik puanı, E-kodu risk seviyeleri, NOVA işleme seviyesi ve Nutri-Score, hepsi tek ekranda; net diyet raporu ve önemli kritik uyarılarla.`,
-        c1: `Güvenlik puanı`, c2: `NOVA`, c3: `Nutri-Score`,
+      s2: {
+        title: `Hangi katkı ne, tek tek görürsün`,
+        text: `E-kodları risk sınıfına göre ayrılır. Ürünün ne kadar işlendiğini NOVA ile, besin kalitesini Nutri-Score ile aynı ekranda okursun.`,
       },
-      library: {
-        tag: `Öğren`,
-        title: `Cebinde katkı maddeleri ansiklopedisi.`,
-        desc: `150'den fazla katkı maddesini E-kodu ya da isimle, risk seviyesine göre ara. NOVA rehberini ve Nutri-Score'u sade bir dille anla, her etiketin arkasındaki bilim.`,
-        c1: `150+ katkı`, c2: `AB statüsü`, c3: `Sade dil`,
+      s3: {
+        title: `Kavanoza dökseydin ne görürdün?`,
+        text: `Uygulama ürünün içeriğini kavanozda katman katman gösterir. 100 gramda kaç kaşık şeker olduğunu görmek, yüzdesini okumaktan daha çok akılda kalıyor.`,
+        l0: `Şeker`, l1: `Bitkisel yağ`, l2: `Kakao`, l3: `Fındık`,
+        spoons: `yemek kaşığı şeker`,
+        note: `Örnek gösterim: kakaolu fındık kreması, 100 g.`,
       },
-      profiles: {
-        tag: `Kişiselleştir`,
-        title: `Tüm aile için profiller.`,
-        desc: `Her aile üyesine kendi diyet ve alerjen hassasiyetlerini tanımla, 19 diyet programı ve AB'nin zorunlu 14'ü dahil 23 alerjen.`,
-        c1: `19 diyet`, c2: `23 alerjen`, c3: `Kişiye özel`,
+      s4: {
+        title: `Bir tarama, bütün aile`,
+        text: `Herkesin diyetini ve alerjisini bir kez gir. Ürün kime uymuyorsa nedenini de söyler. 19 diyet ve 22 alerjen var. Bebeklik ve hamilelik gibi dönemler de hesaba katılır.`,
+        m1: `Ayşe, vejetaryen`, m2: `Zeynep, 7 yaşında`, m3: `Deniz, çölyak`,
       },
-      compatibility: {
-        tag: `Kontrol et`,
-        title: `Tek tarama, tüm profiller kontrol.`,
-        desc: `Bir kez tara; PureScan herkes için uyumluluğu aynı anda hesaplar ve hangi içeriğin kimin diyeti ya da alerjisiyle çeliştiğini tam olarak işaretler.`,
-        c1: `Hepsi aynı anda`, c2: `İçerik bazında`, c3: `Anında uyarı`,
-      },
-      guru: {
-        tag: `Sor`,
-        title: `Guru, yapay zeka beslenme asistanın.`,
-        desc: `Guru profillerini ve tarama geçmişini bilir. "E249 nedir?" ya da "Bu vegan mı?" diye sor, sana göre yanıt al, cebinde bir gıda bilimci gibi.`,
-        c1: `Bağlam farkında`, c2: `Diyetine özel`, c3: `Bilime dayalı`,
+      s5: {
+        title: `Aklına takılanı Guru'ya sor`,
+        text: `Guru aile profillerini ve geçmiş taramalarını bilerek cevap verir. Uzun bir makale okumak yerine kendi durumuna dair net bir yanıt alırsın.`,
+        q: `Bu bisküvi Zeynep'e uygun mu?`,
+        a: `İçinde E129 var. AB bu boya için çocuklara yönelik uyarı istiyor. Geçen hafta taradığın yulaflı bisküvi daha iyi bir seçim.`,
       },
     },
-    how: {
-      eyebrow: `Nasıl çalışır`,
-      heading: `Raftan karara <span class="hl">saniyeler içinde</span>.`,
-      s1t: `Tara`, s1d: `Kameranı doğrult, barkod okut ya da içindekileri yapıştır.`,
-      s2t: `Analiz et`, s2d: `Yapay zeka etiketi okur; katkı maddelerini, NOVA ve Nutri-Score'u ayrıştırır.`,
-      s3t: `Karar ver`, s3d: `Her profil için uyumluluğu gör ve güvenle karar ver.`,
+    compare: {
+      heading: `İki ürün arasında kaldıysan`,
+      text: `Taradığın iki ürünü yan yana koy. Şeker, doymuş yağ ve riskli katkı sayısı tek ekranda karşılaştırılır.`,
+      a: `Granola A`, b: `Granola B`,
+      sugar: `Şeker`, satfat: `Doymuş yağ`, additives: `Riskli katkı`,
+      note: `Örnek değerler.`,
     },
-    stats: {
-      additives: `katkı maddesi açıklaması`,
-      diets: `diyet programı`,
-      allergens: `alerjen takibi`,
-      scan: `tarama yöntemi`,
+    library: {
+      heading: `Cebinde bir katkı sözlüğü`,
+      text: `100'den fazla katkı maddesi, AB'deki durumu ve sade bir açıklamasıyla burada. Markette bir E-koduna takılırsan açıp bakarsın.`,
     },
-    download: {
-      eyebrow: `İndir`,
-      heading: `Bir sonraki etiketini bu akşam çöz.`,
-      desc: `iOS ve Android'de ücretsiz. Premium; sınırsız tarama, sınırsız Guru ve sınırsız aile profili sunar, tamamen reklamsız.`,
-      note: `PureScan tıbbi bir cihaz değildir. Yapay zeka analizleri yalnızca bilgilendirme amaçlıdır.`,
+    wheel: {
+      heading: `Her hafta Lina'nın çarkı`,
+      text: `Haftada bir kez çarkı çevirme hakkın olur. Bazen birkaç tarama hakkı çıkar, bazen reklamsız günler. Şanslıysan bir aylık Premium kuponu. Bazen de boş çıkar, olsun.`,
+      p1: `Tarama hakkı`, p2: `Reklamsız günler`, p3: `Bir ay Premium kuponu`, p4: `Arkadaşına hediye kod`, p5: `Tüketim görseli hakkı`,
+      small: `Ekstra çevirme satmıyoruz. Hakkın her hafta kendiliğinden yenilenir, ödüller yalnız uygulamada geçerlidir.`,
+      seg: [`+3`, `1 AY`, `REKLAMSIZ`, `+5`, `HEDİYE`, `BOŞ`],
+    },
+    partners: {
+      heading: `Birlikte çalıştıklarımız`,
+      sub: `Başka uygulamalarla, onların kullanıcılarına özel kampanyalar yapıyoruz.`,
+      cta: `Kullanıcılarınız için ortak bir kampanya düşünüyorsanız <a href="mailto:info@septimuslab.com">info@septimuslab.com</a> adresine yazın.`,
+      rayist: {
+        desc: `Toplu taşıma hatlarını, sefer saatlerini ve rotaları tek uygulamada toplayan bir ulaşım uygulaması.`,
+        offer: `Rayİst kullanıcılarına PureScan Foods Premium'un ilk ayı ücretsiz.`,
+        how: `Kampanya kodu Rayİst uygulamasında, Teklifler bölümünde seni bekliyor. Rayİst'i indir, kodu oradan al.`,
+        fine: `Sonra kodu PureScan Foods'ta Ayarlar'daki "Kampanya kodum var" bölümüne yaz. İlk ay bitmeden iptal etmezsen abonelik mağaza fiyatıyla devam eder.`,
+        visit: `Rayİst'i incele`,
+      },
+    },
+    plans: {
+      heading: `Ücretsiz başla, istersen Premium'a geç`,
+      free: `Ücretsiz`,
+      f1: `Her hafta yenilenen tarama ve Guru hakları`,
+      f2: `Bir aile profili`,
+      f3: `Hesap açmadan kullanım`,
+      pro: `Premium`,
+      p1: `Sınırsız tarama`,
+      p2: `Guru ile sınırsız sohbet`,
+      p3: `Sınırsız aile profili`,
+      p4: `Reklamsız kullanım`,
+      p5: `Fotogerçekçi tüketim görselleri`,
+      note: `Premium aylık ya da yıllık yenilenen bir abonelik. Güncel fiyatı uygulamada görürsün.`,
     },
     faq: {
-      eyebrow: `SSS`,
-      heading: `Sorular, yanıtlandı.`,
+      heading: `Sık sorulanlar`,
       items: [
-        { q: `Bir ürünü nasıl tararım?`, a: `<p>Ana ekranda üç yöntem var:</p><ul><li><strong>Kamera (OCR):</strong> içindekiler etiketinin fotoğrafını çek, metin otomatik okunur.</li><li><strong>Barkod:</strong> ürün barkodunu okut, bilgi OpenFoodFacts veritabanından gelir.</li><li><strong>Metin:</strong> içindekiler listesini elle yapıştır.</li></ul><p>Tarama sonrası katkı maddeleri, E-kodları, NOVA ve Nutri-Score tek ekranda gösterilir.</p>` },
-        { q: `Ücretsiz mi? Premium ne katıyor?`, a: `<p>Evet, ücretsiz tarayıp analiz edebilirsin. <strong>PureScan Premium</strong>, aylık veya yıllık sunulan otomatik yenilenen bir aboneliktir; sınırsız tarama, sınırsız Guru sohbeti, sınırsız aile profili ve reklamsız kullanım sağlar.</p>` },
-        { q: `Aile profilleri ve alerjenler nasıl çalışır?`, a: `<p>Her aile üyesine ayrı diyet tercihi ve alerjen hassasiyeti tanımlarsın. Bir ürün taradığında tüm profiller için uyumluluk aynı anda hesaplanır ve riskli içerikler işaretlenir, 19 diyet ve 23 alerjen arasında.</p>` },
-        { q: `Bu tıbbi tavsiye mi?`, a: `<p>Hayır. PureScan tıbbi bir cihaz değildir; tıbbi tavsiye ya da diyet önerisi vermez. Gıda etiketlerindeki bilgileri dijitalleştirir; tüketim kararı sana aittir, sağlık kararları için mutlaka bir uzmana danış.</p>` },
-        { q: `Verilerimi nasıl silerim ya da destek alırım?`, a: `<p>Uygulama içinden: <strong>Ayarlar &gt; Veri Yönetimi</strong> ile verilerini veya hesabını silebilirsin. Diğer her şey için <strong>info@septimuslab.com</strong> adresine yaz, genellikle 1-3 iş günü içinde yanıt veriyoruz.</p>` },
+        { q: `Taramak için hesap açmam gerekiyor mu?`, a: `Hayır, uygulamayı açıp hemen tarayabilirsin. Kampanya kodu kullanmak ya da verilerini başka bir cihaza taşımak istersen giriş yapman yeterli.` },
+        { q: `Ücretsiz sürümle neler yapabilirim?`, a: `Her hafta belirli sayıda tarama ve Guru hakkın olur, bir aile profili ekleyebilirsin. Haklar her hafta yenilenir. Premium bu sınırları kaldırır ve reklamları kapatır.` },
+        { q: `Kampanya kodunu nereye yazacağım?`, a: `Ayarlar'da "Kampanya kodum var" bölümü var, kodu oraya yaz. Ödül hesabına tanımlanır, cihaz değişse de kaybolmaz.` },
+        { q: `Lina'nın çarkı nasıl çalışıyor?`, a: `Her hafta bir ücretsiz çevirme hakkın olur. Çıkan ödül Ödüllerim bölümüne düşer. Ödüller yalnız uygulama içinde geçerli, parayla ek çevirme yok.` },
+        { q: `Bu bir tıbbi tavsiye mi?`, a: `Hayır. PureScan Foods tıbbi cihaz değildir, teşhis ya da tedavi önermez. Etiketteki bilgiyi anlaşılır hale getirir. Sağlığınla ilgili kararlar için bir uzmana danış.` },
+        { q: `Verilerimi nasıl silerim?`, a: `Uygulamada Ayarlar > Verilerim ve Hesabım bölümünden verilerini ya da hesabını silebilirsin. Başka bir konu için <a href="mailto:info@septimuslab.com">info@septimuslab.com</a> adresine yaz, genelde 1-3 iş günü içinde dönüyoruz.` },
       ],
+    },
+    cta: {
+      heading: `Bir sonraki alışverişte rafın önünde dene.`,
+      text: `Uygulama ücretsiz. İlk taramanı hesap açmadan yaparsın.`,
+    },
+    lina: {
+      label: `PureScan Foods'u indir`,
+      bubbles: [`Bana dokun, seni mağazaya götüreyim.`, `Rafta görüşürüz!`, `İndirmesi ücretsiz.`],
     },
     footer: {
       tagline: `Sağlıklı yaşam için teknoloji.`,
@@ -290,5 +119,237 @@
     },
   };
 
-  window.I18N = { en: EN, es: ES, tr: TR };
+  const EN = {
+    meta: {
+      title: `PureScan Foods: Scan the label, see what's inside`,
+      desc: `Scan a food label and see its additives, E-codes, NOVA level and Nutri-Score in seconds. Check it against everyone's diet and allergies in your family. Free on iOS and Android.`,
+    },
+    nav: { tour: `How it works`, wheel: `Lina's wheel`, partners: `Partners`, faq: `FAQ`, download: `Download` },
+    hero: {
+      title: `What is E471? <span class="hl">Find out</span> at the shelf.`,
+      desc: `Point your camera at the ingredients list. In a few seconds PureScan Foods tells you what each additive is, how processed the product is, and who in your family it suits.`,
+      note: `Free on iOS and Android. You don't need an account to scan.`,
+      scroll: `Scroll`,
+    },
+    risk: { ok: `safe`, mid: `moderate`, bad: `caution`, none: `no additives` },
+    tour: {
+      heading: `A shelf tour with Lina`,
+      sub: `Scroll down and Lina rolls along the shelf, scanning whatever she passes.`,
+      s1: {
+        title: `Scan it one of three ways`,
+        text: `Take a photo of the label, scan the barcode or paste the ingredients list. Whichever is easiest at the time.`,
+        a: `Label photo`, b: `Barcode`, c: `Pasted text`,
+      },
+      s2: {
+        title: `See what every additive is`,
+        text: `E-codes are sorted by risk class. NOVA shows how processed the product is and Nutri-Score rates its nutrition, both on the same screen.`,
+      },
+      s3: {
+        title: `If you poured it into a jar`,
+        text: `The app shows what's inside as layers in a jar. Seeing how many spoons of sugar are in 100 grams stays with you longer than a percentage does.`,
+        l0: `Sugar`, l1: `Vegetable oil`, l2: `Cocoa`, l3: `Hazelnuts`,
+        spoons: `tablespoons of sugar`,
+        note: `Example: cocoa hazelnut spread, 100 g.`,
+      },
+      s4: {
+        title: `One scan, the whole family`,
+        text: `Enter everyone's diet and allergies once. If a product doesn't suit someone, the app tells you why. It covers 19 diets and 22 allergens, and life stages like infancy and pregnancy are taken into account.`,
+        m1: `Ayşe, vegetarian`, m2: `Zeynep, age 7`, m3: `Deniz, coeliac`,
+      },
+      s5: {
+        title: `Ask Guru whatever is bugging you`,
+        text: `Guru knows your family profiles and past scans, so you get a straight answer about your own situation instead of a long article.`,
+        q: `Is this biscuit okay for Zeynep?`,
+        a: `It contains E129. The EU requires a warning about this dye for children. The oat biscuit you scanned last week is a better pick.`,
+      },
+    },
+    compare: {
+      heading: `Stuck between two products?`,
+      text: `Put two scanned products side by side. Sugar, saturated fat and risky additives are compared on one screen.`,
+      a: `Granola A`, b: `Granola B`,
+      sugar: `Sugar`, satfat: `Saturated fat`, additives: `Risky additives`,
+      note: `Example values.`,
+    },
+    library: {
+      heading: `An additive dictionary in your pocket`,
+      text: `Over 100 additives, each with its EU status and a plain explanation. When an E-code stumps you at the store, look it up.`,
+    },
+    wheel: {
+      heading: `Lina's wheel, every week`,
+      text: `You get one free spin a week. Sometimes it lands on a few extra scans, sometimes on ad-free days. If you're lucky, a month of Premium. Sometimes nothing, which is fine too.`,
+      p1: `Extra scans`, p2: `Ad-free days`, p3: `A month of Premium`, p4: `A gift code for a friend`, p5: `Consumption visual credits`,
+      small: `We don't sell extra spins. Your spin comes back every week, and prizes only work inside the app.`,
+      seg: [`+3`, `1 MONTH`, `NO ADS`, `+5`, `GIFT`, `EMPTY`],
+    },
+    partners: {
+      heading: `Who we work with`,
+      sub: `We team up with other apps on offers made for their users.`,
+      cta: `Thinking about a joint offer for your users? Write to <a href="mailto:info@septimuslab.com">info@septimuslab.com</a>.`,
+      rayist: {
+        desc: `A transit app that puts public transport lines, timetables and routes in one place.`,
+        offer: `Rayİst users get their first month of PureScan Foods Premium free.`,
+        how: `The offer code is waiting in the Rayİst app, in the Offers section. Download Rayİst and get it there.`,
+        fine: `Then enter it in PureScan Foods under Settings, "I have a campaign code". If you don't cancel before the first month ends, the subscription continues at the store price.`,
+        visit: `Explore Rayİst`,
+      },
+    },
+    plans: {
+      heading: `Start free, upgrade if you want to`,
+      free: `Free`,
+      f1: `Scans and Guru chats that renew every week`,
+      f2: `One family profile`,
+      f3: `No account needed`,
+      pro: `Premium`,
+      p1: `Unlimited scans`,
+      p2: `Unlimited Guru chats`,
+      p3: `Unlimited family profiles`,
+      p4: `No ads`,
+      p5: `Photo-real consumption visuals`,
+      note: `Premium is a subscription that renews monthly or yearly. You'll see the current price in the app.`,
+    },
+    faq: {
+      heading: `Questions people ask`,
+      items: [
+        { q: `Do I need an account to scan?`, a: `No, open the app and scan right away. You only need to sign in to redeem an offer code or move your data to another device.` },
+        { q: `What can I do on the free plan?`, a: `You get a set number of scans and Guru chats each week, plus one family profile. They renew every week. Premium removes the limits and turns off ads.` },
+        { q: `Where do I enter an offer code?`, a: `Go to Settings and open "I have a campaign code". The reward is added to your account, so it stays with you if you change phones.` },
+        { q: `How does Lina's wheel work?`, a: `You get one free spin every week. Whatever you win goes to My Rewards. Prizes only work inside the app, and there are no paid extra spins.` },
+        { q: `Is this medical advice?`, a: `No. PureScan Foods is not a medical device and doesn't diagnose or recommend treatment. It makes the information on the label easier to understand. Talk to a professional about health decisions.` },
+        { q: `How do I delete my data?`, a: `In the app, go to Settings, then My Data &amp; Account to delete your data or your account. For anything else, write to <a href="mailto:info@septimuslab.com">info@septimuslab.com</a>. We usually reply within 1-3 business days.` },
+      ],
+    },
+    cta: {
+      heading: `Try it at the shelf on your next grocery run.`,
+      text: `The app is free, and your first scan doesn't need an account.`,
+    },
+    lina: {
+      label: `Download PureScan Foods`,
+      bubbles: [`Tap me, I'll take you to the store.`, `See you at the shelf!`, `It's free to download.`],
+    },
+    footer: {
+      tagline: `Technology for healthy living.`,
+      product: `Product`, legal: `Legal`, company: `Company`,
+      privacy: `Privacy Policy`, terms: `Terms of Use`, support: `Support`, contact: `Contact`,
+      rights: `All rights reserved.`,
+      disclaimer: `PureScan Foods does not provide medical advice. AI-powered analyses are for information only.`,
+    },
+  };
+
+  const ES = {
+    meta: {
+      title: `PureScan Foods: Escanea la etiqueta y mira qué lleva`,
+      desc: `Escanea una etiqueta y ve en segundos sus aditivos, códigos E, nivel NOVA y Nutri-Score. Compruébalo con la dieta y las alergias de cada persona de tu familia. Gratis en iOS y Android.`,
+    },
+    nav: { tour: `Cómo funciona`, wheel: `La ruleta de Lina`, partners: `Colaboraciones`, faq: `Preguntas`, download: `Descargar` },
+    hero: {
+      title: `¿Qué es el E471? <span class="hl">Descúbrelo</span> frente al estante.`,
+      desc: `Apunta la cámara a la lista de ingredientes. En pocos segundos PureScan Foods te dice qué es cada aditivo, cuánto procesado está el producto y a quién de tu familia le conviene.`,
+      note: `Gratis en iOS y Android. No necesitas cuenta para escanear.`,
+      scroll: `Desliza`,
+    },
+    risk: { ok: `seguro`, mid: `moderado`, bad: `precaución`, none: `sin aditivos` },
+    tour: {
+      heading: `Un paseo por el estante con Lina`,
+      sub: `Al bajar, Lina rueda por el estante y escanea lo que encuentra.`,
+      s1: {
+        title: `Escanea de una de tres formas`,
+        text: `Haz una foto de la etiqueta, escanea el código de barras o pega la lista de ingredientes. La que te resulte más cómoda en ese momento.`,
+        a: `Foto de la etiqueta`, b: `Código de barras`, c: `Texto pegado`,
+      },
+      s2: {
+        title: `Ves qué es cada aditivo`,
+        text: `Los códigos E se ordenan por nivel de riesgo. NOVA indica cuánto procesado está el producto y Nutri-Score su calidad nutricional, en la misma pantalla.`,
+      },
+      s3: {
+        title: `Si lo vertieras en un tarro`,
+        text: `La app muestra lo que lleva el producto en capas dentro de un tarro. Ver cuántas cucharadas de azúcar hay en 100 gramos se recuerda mejor que un porcentaje.`,
+        l0: `Azúcar`, l1: `Aceite vegetal`, l2: `Cacao`, l3: `Avellanas`,
+        spoons: `cucharadas de azúcar`,
+        note: `Ejemplo: crema de cacao y avellanas, 100 g.`,
+      },
+      s4: {
+        title: `Un escaneo para toda la familia`,
+        text: `Introduce una vez la dieta y las alergias de cada persona. Si un producto no le conviene a alguien, la app te dice por qué. Hay 19 dietas y 22 alérgenos, y también cuentan etapas como la infancia o el embarazo.`,
+        m1: `Ayşe, vegetariana`, m2: `Zeynep, 7 años`, m3: `Deniz, celíaco`,
+      },
+      s5: {
+        title: `Pregúntale a Guru lo que te ronda`,
+        text: `Guru conoce los perfiles de tu familia y tus escaneos anteriores, así que te responde sobre tu caso en lugar de darte un artículo largo.`,
+        q: `¿Esta galleta es apta para Zeynep?`,
+        a: `Lleva E129. La UE exige una advertencia sobre este colorante para niños. La galleta de avena que escaneaste la semana pasada es mejor opción.`,
+      },
+    },
+    compare: {
+      heading: `¿Dudas entre dos productos?`,
+      text: `Pon dos productos escaneados uno al lado del otro. Azúcar, grasas saturadas y aditivos de riesgo se comparan en una sola pantalla.`,
+      a: `Granola A`, b: `Granola B`,
+      sugar: `Azúcar`, satfat: `Grasas saturadas`, additives: `Aditivos de riesgo`,
+      note: `Valores de ejemplo.`,
+    },
+    library: {
+      heading: `Un diccionario de aditivos en el bolsillo`,
+      text: `Más de 100 aditivos, cada uno con su estado en la UE y una explicación sencilla. Si un código E te despista en el súper, lo consultas.`,
+    },
+    wheel: {
+      heading: `La ruleta de Lina, cada semana`,
+      text: `Tienes un giro gratis por semana. A veces salen unos escaneos extra, a veces unos días sin anuncios. Con suerte, un mes de Premium. A veces nada, y no pasa nada.`,
+      p1: `Escaneos extra`, p2: `Días sin anuncios`, p3: `Un mes de Premium`, p4: `Un código de regalo para un amigo`, p5: `Créditos de visual de consumo`,
+      small: `No vendemos giros extra. Tu giro vuelve cada semana y los premios solo valen dentro de la app.`,
+      seg: [`+3`, `1 MES`, `SIN ADS`, `+5`, `REGALO`, `VACÍO`],
+    },
+    partners: {
+      heading: `Con quién trabajamos`,
+      sub: `Hacemos ofertas conjuntas con otras apps, pensadas para sus usuarios.`,
+      cta: `¿Piensas en una oferta conjunta para tus usuarios? Escríbenos a <a href="mailto:info@septimuslab.com">info@septimuslab.com</a>.`,
+      rayist: {
+        desc: `Una app de transporte que reúne líneas, horarios y rutas de transporte público en un solo lugar.`,
+        offer: `Los usuarios de Rayİst tienen gratis el primer mes de PureScan Foods Premium.`,
+        how: `El código te espera en la app de Rayİst, en la sección de ofertas. Descarga Rayİst y consíguelo allí.`,
+        fine: `Después escríbelo en PureScan Foods, en Ajustes, "Tengo un código de campaña". Si no cancelas antes de que termine el primer mes, la suscripción sigue al precio de la tienda.`,
+        visit: `Conoce Rayİst`,
+      },
+    },
+    plans: {
+      heading: `Empieza gratis y pásate a Premium si quieres`,
+      free: `Gratis`,
+      f1: `Escaneos y chats con Guru que se renuevan cada semana`,
+      f2: `Un perfil familiar`,
+      f3: `Sin necesidad de cuenta`,
+      pro: `Premium`,
+      p1: `Escaneos ilimitados`,
+      p2: `Chats ilimitados con Guru`,
+      p3: `Perfiles familiares ilimitados`,
+      p4: `Sin anuncios`,
+      p5: `Visuales de consumo fotorrealistas`,
+      note: `Premium es una suscripción que se renueva cada mes o cada año. Verás el precio actual en la app.`,
+    },
+    faq: {
+      heading: `Preguntas frecuentes`,
+      items: [
+        { q: `¿Necesito una cuenta para escanear?`, a: `No, abre la app y escanea al momento. Solo tienes que iniciar sesión para usar un código de campaña o pasar tus datos a otro dispositivo.` },
+        { q: `¿Qué puedo hacer con la versión gratuita?`, a: `Cada semana tienes un número de escaneos y chats con Guru, y puedes añadir un perfil familiar. Se renuevan cada semana. Premium quita los límites y los anuncios.` },
+        { q: `¿Dónde escribo el código de campaña?`, a: `En Ajustes, en "Tengo un código de campaña". El premio se guarda en tu cuenta, así que no lo pierdes si cambias de móvil.` },
+        { q: `¿Cómo funciona la ruleta de Lina?`, a: `Tienes un giro gratis cada semana. Lo que ganes va a Mis Premios. Los premios solo valen dentro de la app y no hay giros extra de pago.` },
+        { q: `¿Es un consejo médico?`, a: `No. PureScan Foods no es un dispositivo médico y no diagnostica ni recomienda tratamientos. Hace más fácil entender lo que dice la etiqueta. Para decisiones de salud, consulta a un profesional.` },
+        { q: `¿Cómo borro mis datos?`, a: `En la app, ve a Ajustes, Mis Datos y Cuenta, y borra tus datos o tu cuenta. Para cualquier otra cosa escribe a <a href="mailto:info@septimuslab.com">info@septimuslab.com</a>. Solemos responder en 1-3 días laborables.` },
+      ],
+    },
+    cta: {
+      heading: `Pruébalo frente al estante en tu próxima compra.`,
+      text: `La app es gratis y tu primer escaneo no necesita cuenta.`,
+    },
+    lina: {
+      label: `Descargar PureScan Foods`,
+      bubbles: [`Tócame y te llevo a la tienda.`, `¡Nos vemos en el estante!`, `Descargarla es gratis.`],
+    },
+    footer: {
+      tagline: `Tecnología para una vida saludable.`,
+      product: `Producto`, legal: `Legal`, company: `Empresa`,
+      privacy: `Política de Privacidad`, terms: `Términos de Uso`, support: `Soporte`, contact: `Contacto`,
+      rights: `Todos los derechos reservados.`,
+      disclaimer: `PureScan Foods no ofrece consejo médico. Los análisis con IA son solo informativos.`,
+    },
+  };
+
+  window.I18N = { tr: TR, en: EN, es: ES };
 })();
